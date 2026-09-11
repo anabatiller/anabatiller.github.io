@@ -58,7 +58,7 @@ push to `main` auto-deploys in ~30 seconds. The repo was previously named
 ## Owner-only areas — never change these unless Ana explicitly asks
 
 - **The bio copy** — the hero paragraph ("Product designer, 8+ years…") and
-  the status pill ("currently on summer break in tokyo"). This is Ana's voice
+  the status pill ("currently studying in tallinn, estonia"). This is Ana's voice
   and current life status; do not "improve", update, or restructure it on your
   own initiative, even while doing adjacent work.
 - **The type system** — Palmios as the h1–h3 display face, the Fraunces
