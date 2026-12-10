@@ -9,189 +9,137 @@
 <meta property="og:description" content="Product designer, 8+ years, mostly in fintech. People not pixels.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="images/ab-portrait.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3Cfilter id='b' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='4'/%3E%3C/filter%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='20' fill='%236E82DB' filter='url(%23b)'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23D9541E'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/FunnelDisplay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/FunnelSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="design/tokens/d4.css">
 <script>(function(){try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-anim');}}catch(e){}})();</script>
-<style>
-  /* ---- hero wordmark letter rise (page-specific) ---- */
-  .ab-ltr{display:inline-block;}
-  .ab-ltr-in{display:inline-block; will-change:transform;}
-  @keyframes ab-rise{from{opacity:0; transform:translateY(90%) rotate(5deg);} to{opacity:1; transform:none;}}
-  html.js-anim .ab-ltr{opacity:0; animation:ab-rise .8s var(--ease-out) forwards;}
-  html.reveal-all .ab-ltr{opacity:1 !important; animation:none !important;}
-
-  /* ---- shared layout ---- */
-  .ab-wrap{max-width:1180px; margin:0 auto; padding-left:clamp(24px,5vw,64px); padding-right:clamp(24px,5vw,64px);}
-  .ab-eyebrow{font:500 13px/1 'DM Mono',monospace; letter-spacing:.22em; text-transform:lowercase; color:var(--body);}
-
-  /* ---- header: name bigger + readable, one persistent contact ---- */
-  .ab-nav{position:sticky; top:0; z-index:100; background:rgba(255,254,250,.82); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1.5px solid var(--sky);}
-  .ab-nav-in{display:flex; align-items:center; justify-content:space-between; gap:20px; height:74px;}
-  .ab-nav-mark{font-family:var(--font-head); font-size:clamp(26px,3.2vw,34px); line-height:1; text-transform:lowercase; letter-spacing:-.01em; color:var(--ink); text-decoration:none;}
-  .ab-nav-mark:hover{color:var(--accent);}
-
-  /* ---- hero ---- */
-  .ab-hero{padding-top:clamp(36px,5.5vw,68px); padding-bottom:clamp(44px,6vw,84px);}
-  .ab-hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(32px,5vw,72px); align-items:center;}
-  .ab-hero h1{margin:0; position:relative; white-space:normal; font-family:var(--font-head); font-size:clamp(54px,8.6vw,116px); line-height:.88; letter-spacing:-.02em;}
-  .ab-hero h1 .ab-star{color:var(--accent);}
-  .ab-hero-sub{max-width:34ch; font:400 18px/1.6 'DM Mono',monospace; color:var(--body); margin:clamp(20px,2.6vw,30px) 0 clamp(24px,3vw,32px);}
-  .ab-cta-row{display:flex; gap:26px; flex-wrap:wrap; align-items:center;}
-  .ab-cta{display:inline-flex; align-items:center; gap:10px; padding:14px 26px; border-radius:999px; background:var(--ink); color:var(--cream); font:500 15px/1 'DM Mono',monospace; letter-spacing:.02em; text-decoration:none; transition:transform .5s var(--ease-out), background .5s var(--ease-out);}
-  .ab-cta:hover{background:#4a260a;}
-  .ab-cta:active{transform:scale(.97);}
-  .ab-cta .ab-cta-dot{width:9px; height:9px; border-radius:50%; background:var(--accent); filter:blur(2px);}
-  .ab-hero-portrait{position:relative; width:100%; aspect-ratio:4/5; transform-style:preserve-3d;}
-  .ab-hero-portrait img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:26px; box-shadow:0 30px 60px -28px rgba(55,27,5,.35); display:block;}
-
-  /* ---- about (bio verbatim, own block) ---- */
-  .ab-about{padding-top:clamp(38px,5vw,60px); padding-bottom:clamp(38px,5vw,60px);}
-  .ab-about-grid{display:grid; grid-template-columns:auto 1fr; gap:clamp(28px,5vw,80px); align-items:start;}
-  .ab-about-label{font:500 13px/1.6 'DM Mono',monospace; letter-spacing:.16em; text-transform:lowercase; color:var(--olive); white-space:nowrap; padding-top:6px;}
-  .ab-about p{max-width:58ch; font:400 20px/1.7 'DM Mono',monospace; color:var(--ink); margin:0;}
-  .ab-status{margin-top:26px; display:inline-flex; align-items:center; gap:10px; font:500 13px/1.4 'DM Mono',monospace; letter-spacing:.04em; color:var(--body);}
-  .ab-status .ab-live{flex:none; width:9px; height:9px; border-radius:50%; background:#1FA06A; animation:ab-pulse 2.2s ease-out infinite;}
-  .ab-status b{color:var(--ink); font-weight:500;}
-
-  /* ---- work index with real case imagery ---- */
-  .ab-work{padding-top:clamp(38px,5vw,72px); padding-bottom:clamp(44px,6vw,96px);}
-  .ab-work-head{display:flex; align-items:baseline; justify-content:space-between; gap:24px; margin-bottom:clamp(22px,3vw,42px);}
-  .ab-work-count{font:500 14px/1 'DM Mono',monospace; color:var(--olive);}
-  .ab-idx-row{position:relative; display:grid; grid-template-columns:60px 1.2fr .9fr; align-items:center; gap:clamp(18px,3vw,44px); padding:clamp(20px,2.4vw,30px) 8px; text-decoration:none; color:var(--ink); border-top:1.5px solid var(--sky);}
-  .ab-idx-row:last-child{border-bottom:1.5px solid var(--sky);}
-  .ab-idx-row::before{content:""; position:absolute; inset:0 -50vw; z-index:-1; background:transparent; transition:background .45s var(--ease-out);}
-  .ab-idx-row:hover::before{background:var(--skyTint);}
-  .ab-idx-num{font:500 14px/1 'DM Mono',monospace; letter-spacing:.05em; color:var(--olive); align-self:start; padding-top:6px; transition:color .4s;}
-  .ab-idx-row:hover .ab-idx-num{color:var(--accent);}
-  .ab-idx-title{margin:0; font-family:var(--font-head); font-size:clamp(30px,4.6vw,58px); line-height:.95; letter-spacing:-.02em; color:var(--ink); transition:color .45s var(--ease-out);}
-  .ab-idx-row:hover .ab-idx-title{color:var(--accent);}
-  .ab-idx-chip{display:inline-block; margin-top:12px; font:500 12px/1 'DM Mono',monospace; letter-spacing:.06em; text-transform:lowercase; color:var(--accent);}
-  .ab-idx-meta{margin:8px 0 0; font:400 14px/1.55 'DM Mono',monospace; color:var(--body); max-width:44ch;}
-  .ab-idx-thumb{width:100%; aspect-ratio:16/11; border-radius:16px; overflow:hidden; box-shadow:0 20px 40px -30px rgba(55,27,5,.4);}
-  .ab-idx-thumb img{width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.02); transition:transform .6s var(--ease-out);}
-  .ab-idx-row:hover .ab-idx-thumb img{transform:scale(1.08);}
-
-  @media (max-width:820px){
-    .ab-hero-grid{grid-template-columns:1fr; gap:36px;}
-    .ab-hero-portrait{max-width:420px;}
-    .ab-about-grid{grid-template-columns:1fr; gap:14px;}
-    .ab-idx-row{grid-template-columns:44px 1fr;}
-    .ab-idx-thumb{grid-column:1 / -1; margin-top:8px; aspect-ratio:16/9;}
-  }
-</style>
 </head>
 <body>
-<div style="font-family:'DM Sans',sans-serif; position:relative;">
 
-  <!-- ============================== HEADER ============================== -->
-  <nav class="ab-nav">
-    <div class="ab-wrap ab-nav-in">
-      <a class="ab-nav-mark" href="#top">ana batiller</a>
-      <a class="ablink" data-magnetic href="mailto:anabatillerr@gmail.com" style="display:inline-flex; align-items:center; gap:9px;"><span aria-hidden="true" style="width:15px; height:15px; border-radius:50%; background:var(--accent); filter:blur(6px); opacity:.85;"></span>email me :-)</a>
-    </div>
+<!-- ============================== NAV ============================== -->
+<header class="d4-nav" id="top">
+  <nav class="d4-wrap d4-nav-in" aria-label="Primary">
+    <a class="d4-nav-mark" href="#top">ana batiller</a>
+    <a class="d4-nav-link d4-label" href="#work">Work</a>
+    <a class="d4-nav-link d4-label" href="#about">About</a>
+    <a class="d4-nav-email" href="mailto:anabatillerr@gmail.com">email me :-)</a>
   </nav>
+</header>
 
-  <main id="top">
+<main>
 
-    <!-- ============================== HERO ============================== -->
-    <header class="ab-hero ab-wrap">
-      <div class="ab-hero-grid">
-        <div>
-          <div class="ab-eyebrow" data-reveal style="margin-bottom:26px;">portfolio — selected work</div>
-          <div class="ab-wordmark" style="display:inline-block; position:relative;">
-            <h1><span class="ab-ltr" style="animation-delay:0s"><span class="ab-ltr-in">p</span></span><span class="ab-ltr" style="animation-delay:.04s"><span class="ab-ltr-in">e</span></span><span class="ab-ltr" style="animation-delay:.08s"><span class="ab-ltr-in">o</span></span><span class="ab-ltr" style="animation-delay:.12s"><span class="ab-ltr-in">p</span></span><span class="ab-ltr" style="animation-delay:.16s"><span class="ab-ltr-in">l</span></span><span class="ab-ltr" style="animation-delay:.2s"><span class="ab-ltr-in">e</span></span><span style="display:inline-block; width:.3em"></span><span class="ab-ltr" style="animation-delay:.26s"><span class="ab-ltr-in">n</span></span><span class="ab-ltr" style="animation-delay:.3s"><span class="ab-ltr-in">o</span></span><span class="ab-ltr" style="animation-delay:.34s"><span class="ab-ltr-in">t</span></span><br><span class="ab-ltr" style="animation-delay:.4s"><span class="ab-ltr-in">p</span></span><span class="ab-ltr" style="animation-delay:.44s"><span class="ab-ltr-in">i</span></span><span class="ab-ltr" style="animation-delay:.48s"><span class="ab-ltr-in">x</span></span><span class="ab-ltr" style="animation-delay:.52s"><span class="ab-ltr-in">e</span></span><span class="ab-ltr" style="animation-delay:.56s"><span class="ab-ltr-in">l</span></span><span class="ab-ltr" style="animation-delay:.6s"><span class="ab-ltr-in">s</span></span><span class="ab-ltr" style="animation-delay:.66s"><span class="ab-ltr-in ab-star">*</span></span><span class="ab-blob" aria-hidden="true" style="position:absolute; right:-.14em; top:.28em; width:.5em; height:.5em; border-radius:50%; background:var(--sky); filter:blur(8px); opacity:.9; z-index:-1; animation:ab-float 6s ease-in-out infinite;"></span></h1>
-          </div>
-          <p class="ab-hero-sub" data-reveal>Product designer, 8+ years, mostly in fintech.</p>
-          <div class="ab-cta-row" data-reveal>
-            <a class="ab-cta" data-magnetic href="mailto:anabatillerr@gmail.com"><span class="ab-cta-dot" aria-hidden="true"></span>email me :-)</a>
-            <a class="ablink" data-magnetic href="https://www.linkedin.com/in/anapatriciabatiller/" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:9px;"><span aria-hidden="true" style="width:17px; height:17px; border-radius:50%; background:var(--accent); filter:blur(6px); opacity:.85;"></span>connect with me :-D</a>
-          </div>
-        </div>
-        <div class="ab-hero-portrait" data-reveal data-tilt>
-          <span class="ab-aside" style="position:absolute; top:-14px; left:-10px; z-index:2;">(that's me, thinkin hard)</span>
-          <img src="images/ab-portrait.webp" alt="Portrait of Ana Batiller" data-tilt-in>
-        </div>
+  <!-- ============================== HERO ============================== -->
+  <section class="d4-hero d4-wrap">
+    <p class="d4-big"><span class="w">people</span> <span class="w">not</span> <span class="w">pixels</span></p>
+    <h1>product designer</h1>
+    <div class="d4-facts">
+      <div class="d4-fact">
+        <div class="val">8+ years</div>
+        <div class="lab">Mostly in fintech</div>
       </div>
-    </header>
+      <a class="d4-fact orange" href="global-payments/">
+        <div class="val">5% → 80%+</div>
+        <div class="lab">GCash Global overseas usage <span class="d4-arrow d4-arrow--right" aria-hidden="true">→</span></div>
+      </a>
+      <a class="d4-fact" href="#work">
+        <div class="val">03</div>
+        <div class="lab">Selected work <span class="d4-arrow d4-arrow--down" aria-hidden="true">↓</span></div>
+      </a>
+    </div>
+  </section>
 
-    <hr class="ab-wave ab-wrap" aria-hidden="true" style="max-width:1180px;">
+  <!-- ============================== SELECTED WORK ============================== -->
+  <section id="work" class="d4-work d4-wrap">
+    <div class="d4-work-head">
+      <h2>Selected work</h2>
+      <span class="count d4-label">03 / 03</span>
+    </div>
 
-    <!-- ============================== ABOUT (bio verbatim) ============================== -->
-    <section class="ab-about ab-wrap">
-      <div class="ab-about-grid">
-        <div class="ab-about-label" data-reveal>about</div>
-        <div>
-          <p data-reveal>Product designer, 8+ years, mostly in fintech. I've led teams designing for 30M+ users at GCash, but the part I like most isn't the launch — it's the research, testing, and figuring out what people really need. Now I'm studying an Erasmus Mundus program called Service Design, Strategy, and Innovation across three countries to understand it even more.</p>
-          <div class="ab-status" data-reveal><span class="ab-live" aria-hidden="true"></span><span>currently studying in <b>tallinn, estonia</b></span></div>
-        </div>
-      </div>
-    </section>
+    <div class="d4-work-list">
 
-    <!-- ============================== WORK INDEX ============================== -->
-    <section class="ab-work ab-wrap">
-      <div class="ab-work-head">
-        <div class="ab-eyebrow" data-reveal style="color:var(--olive);">selected work</div>
-        <span class="ab-work-count" data-reveal>03 / 03</span>
-      </div>
-      <div id="ab-index" data-reveal>
-
-        <a class="ab-idx-row" href="global-payments/" data-num="01" data-cat="Fintech · GCash" style="--accent:#4F63E3;">
-          <span class="ab-idx-num">01</span>
-          <div>
-            <h2 class="ab-idx-title">GCash Global</h2>
-            <span class="ab-idx-chip">fintech · gcash</span>
-            <p class="ab-idx-meta">Redesigned the GCash Global Payments experience, driving overseas usage from 5% to 80%+</p>
+      <article class="d4-case" data-play>
+        <a class="d4-case-link" href="global-payments/">
+          <div class="d4-case-frame drift">
+            <div class="ease-in"><img src="images/ab-gp-thumb.webp" alt="GCash Global case study"></div>
           </div>
-          <div class="ab-idx-thumb"><img src="images/ab-gp-thumb.webp" alt="GCash Global case study"></div>
+          <p class="d4-case-cap"><span class="num" aria-hidden="true">01 —</span> GCash Global <span class="arr" aria-hidden="true">→</span></p>
         </a>
+        <div class="d4-case-meta">
+          <p class="d4-case-cat">Fintech · GCash</p>
+          <p class="d4-case-sum">Redesigned the GCash Global Payments experience, driving overseas usage from 5% to 80%+</p>
+        </div>
+        <div class="d4-slot" aria-hidden="true"><span class="d4-slot-label">Process photo</span></div>
+      </article>
 
-        <a class="ab-idx-row" href="hybrid-credit-debit-card/" data-num="02" data-cat="Fintech · GCash" style="--accent:#F2643C;">
-          <span class="ab-idx-num">02</span>
-          <div>
-            <h2 class="ab-idx-title">Hybrid Credit-Debit Card</h2>
-            <span class="ab-idx-chip">fintech · gcash</span>
-            <p class="ab-idx-meta">The first of its kind in the Philippines. One card. Two payment methods. No bank account needed</p>
+      <article class="d4-case" data-play>
+        <a class="d4-case-link" href="hybrid-credit-debit-card/">
+          <div class="d4-case-frame drift">
+            <div class="ease-in"><img src="images/ab-card-thumb.webp" alt="Hybrid Credit-Debit Card case study"></div>
           </div>
-          <div class="ab-idx-thumb"><img src="images/ab-card-thumb.webp" alt="Hybrid Credit-Debit Card case study"></div>
+          <p class="d4-case-cap"><span class="num" aria-hidden="true">02 —</span> Hybrid Credit-Debit Card <span class="arr" aria-hidden="true">→</span></p>
         </a>
+        <div class="d4-case-meta">
+          <p class="d4-case-cat">Fintech · GCash</p>
+          <p class="d4-case-sum">The first of its kind in the Philippines. One card. Two payment methods. No bank account needed</p>
+        </div>
+        <div class="d4-slot" aria-hidden="true"><span class="d4-slot-label">Process photo</span></div>
+      </article>
 
-        <a class="ab-idx-row" href="podd/" data-num="03" data-cat="Innovation Lab · Team project" style="--accent:#C98A2E;">
-          <span class="ab-idx-num">03</span>
-          <div>
-            <h2 class="ab-idx-title">PODD</h2>
-            <span class="ab-idx-chip">innovation lab · team project</span>
-            <p class="ab-idx-meta">A network of private, bookable focus pods for remote workers — 2nd place at the Innovation Lab final pitch</p>
+      <article class="d4-case" data-play>
+        <a class="d4-case-link" href="podd/">
+          <div class="d4-case-frame drift">
+            <div class="ease-in"><img src="images/ab-podd-thumb.webp" alt="PODD case study"></div>
           </div>
-          <div class="ab-idx-thumb"><img src="images/ab-podd-thumb.webp" alt="PODD case study"></div>
+          <p class="d4-case-cap"><span class="num" aria-hidden="true">03 —</span> PODD <span class="arr" aria-hidden="true">→</span></p>
         </a>
+        <div class="d4-case-meta">
+          <p class="d4-case-cat">Innovation Lab · Team project</p>
+          <p class="d4-case-sum">A network of private, bookable focus pods for remote workers — 2nd place at the Innovation Lab final pitch</p>
+        </div>
+        <div class="d4-slot" aria-hidden="true"><span class="d4-slot-label">Process photo</span></div>
+      </article>
 
+    </div>
+  </section>
+
+  <!-- ============================== ABOUT ============================== -->
+  <section id="about" class="d4-about d4-wrap">
+    <div class="d4-about-head"><h2>About</h2></div>
+    <div class="d4-about-grid">
+      <div class="d4-portrait">
+        <div class="d4-portrait-frame"><div class="ease-in"><img src="images/ab-portrait.webp" alt="Portrait of Ana Batiller"></div></div>
+        <p class="d4-portrait-cap">(that's me, thinkin hard)</p>
       </div>
-    </section>
-
-  </main>
-
-  <!-- ============================== FOOTER ============================== -->
-  <footer style="margin-top:clamp(40px,6vw,88px); background:var(--ink); color:var(--cream); overflow:hidden;">
-    <div style="padding:clamp(48px,7vw,104px) 0 clamp(20px,3vw,40px);">
-      <div data-mq="" data-base="34" aria-hidden="true" style="display:flex; width:max-content; white-space:nowrap; animation:ab-mq 34s linear infinite; will-change:transform;">
-        <span style="font-family:var(--font-head); font-weight:500; font-size:clamp(38px,7.2vw,102px); letter-spacing:-.01em; text-transform:lowercase; padding-right:.4em;">thank you! · get in touch · thank you! · get in touch · </span>
-        <span style="font-family:var(--font-head); font-weight:500; font-size:clamp(38px,7.2vw,102px); letter-spacing:-.01em; text-transform:lowercase; padding-right:.4em;">thank you! · get in touch · thank you! · get in touch · </span>
+      <div class="d4-bio">
+        <p>Product designer, 8+ years, mostly in fintech. I've led teams designing for 30M+ users at GCash, but the part I like most isn't the launch — it's the research, testing, and figuring out what people really need. Now I'm studying an Erasmus Mundus program called Service Design, Strategy, and Innovation across three countries to understand it even more.</p>
+        <div class="d4-status"><span class="dot" aria-hidden="true"></span><span class="txt">currently studying in tallinn, estonia</span></div>
+        <div class="d4-btns">
+          <a class="d4-btn d4-btn--solid" href="mailto:anabatillerr@gmail.com">email me :-)</a>
+          <a class="d4-btn d4-btn--outline" href="https://www.linkedin.com/in/anapatriciabatiller/" target="_blank" rel="noopener">connect with me :-D</a>
+        </div>
       </div>
     </div>
-    <div style="max-width:1180px; margin:0 auto; padding:clamp(32px,4vw,56px) clamp(24px,5vw,64px) clamp(48px,6vw,88px); display:flex; gap:36px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
-      <div style="display:flex; gap:32px; flex-wrap:wrap;">
-        <a class="ablink" data-magnetic="" href="mailto:anabatillerr@gmail.com" style="color:var(--sky); display:inline-flex; align-items:center; gap:9px;"><span aria-hidden="true" style="width:17px; height:17px; border-radius:50%; background:var(--sky); filter:blur(6px); opacity:.95;"></span>email me :-)</a>
-        <a class="ablink" data-magnetic="" href="https://www.linkedin.com/in/anapatriciabatiller/" target="_blank" rel="noopener" style="color:var(--sky); display:inline-flex; align-items:center; gap:9px;"><span aria-hidden="true" style="width:17px; height:17px; border-radius:50%; background:var(--sky); filter:blur(6px); opacity:.95;"></span>connect with me :-D</a>
-      </div>
-      <div style="font:400 13px/1.6 'DM Mono',monospace; letter-spacing:.05em; color:rgba(255,254,250,.5); text-align:right;">Ana Batiller · 2026</div>
-    </div>
-  </footer>
+  </section>
 
-</div>
-<script src="assets/motion.js"></script>
-<script>window.ABMotion.initMotion({accent:'#6E82DB'});</script>
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="d4-foot">
+  <div class="d4-wrap">
+    <p class="d4-foot-big">thank you! · get in touch</p>
+    <hr class="d4-foot-rule">
+    <div class="d4-foot-row">
+      <div class="d4-foot-links">
+        <a href="mailto:anabatillerr@gmail.com">email me :-)</a>
+        <a href="https://www.linkedin.com/in/anapatriciabatiller/" target="_blank" rel="noopener">connect with me :-D</a>
+      </div>
+      <p class="d4-foot-credit">Ana Batiller · 2026</p>
+    </div>
+  </div>
+</footer>
+
+<script src="design/motion.js"></script>
+<script>window.ABMotion.initMotion({motionLevel:'utilitarian'});</script>
 </body>
 </html>

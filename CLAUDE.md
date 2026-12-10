@@ -1,5 +1,15 @@
 # CLAUDE.md — Ana Batiller's portfolio (anabatiller.github.io)
 
+> **D4 note (branch `redesign/d4-utilitarian`):** the homepage and all three
+> case pages have been rebuilt in "Direction 4 — Utilitarian", which **overrides
+> the design rules below for those four pages**. D4 uses self-hosted Funnel
+> Display / Funnel Sans (`assets/fonts/`), the cream / brown / orange palette,
+> tokens in `design/tokens/d4.css` + `design/d4-case.css`, and
+> `ABMotion.initMotion({motionLevel:'utilitarian'})`. Fraunces/Palmios/DM Sans/
+> Mono, coral, blur dots and the marquee are not used on these pages. The old
+> system (`assets/site.css`, `assets/case.css`, the `design/*.dc.html`
+> prototypes) is unchanged and still documents the pre-D4 look.
+
 Guidance for Claude sessions maintaining this site. Every rule here was earned
 in the session that built and launched it — the "why" tells you what breaks if
 you skip it.

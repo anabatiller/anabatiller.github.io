@@ -31,6 +31,9 @@
 
     initReveal();
 
+    // D4 "Utilitarian": reveal + touch play-on-view only; skip stamp/magnetic/tilt/marquee.
+    if (p.motionLevel === 'utilitarian') { initPlayOnView(); return; }
+
     var fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
     _fine = fine;
     initIndex(fine);                // index hover works partly without fine pointer
@@ -87,6 +90,24 @@
         targets.forEach(function (el) { el.classList.add('in'); });
       }
     }, 1400);
+  }
+
+  /* ---- D4 play-on-view (touch devices without hover) ----------
+     On no-hover devices, replay the hover/focus reveal when a
+     [data-play] element scrolls into view or is tapped. Desktop
+     (hover) returns immediately and lets :hover handle it. */
+  function initPlayOnView() {
+    if (window.matchMedia('(hover:hover)').matches) return;
+    var els = document.querySelectorAll('[data-play]');
+    if (!els.length) return;
+    function play(el) { el.classList.remove('play'); void el.offsetWidth; el.classList.add('play'); }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (!e.isIntersecting) return; play(e.target); io.unobserve(e.target); });
+    }, { threshold: 0.55 });
+    els.forEach(function (el) {
+      io.observe(el);
+      el.addEventListener('pointerup', function (ev) { if (ev.pointerType === 'touch' || ev.pointerType === 'pen') play(el); });
+    });
   }
 
   /* ---- click stamp (coral ink dots) --------------------------- */
