@@ -91,17 +91,19 @@
 .d4-card.cool{background:var(--tint); padding:22px;}
 
 /* split: text + media */
-.d4-split{display:grid; grid-template-columns:repeat(12,1fr); column-gap:var(--gutter); align-items:center;}
+.d4-split{display:grid; grid-template-columns:repeat(12,1fr); column-gap:var(--gutter); align-items:start;}
 .d4-split + .d4-split{margin-top:140px;}
-.d4-split .txt{grid-column:1/6;}
-.d4-split .img{grid-column:7/13;}
+/* pin both halves to row 1 so a flipped split (image column before text column
+   in source order) can't get bumped onto a second row by sparse auto-placement */
+.d4-split .txt{grid-column:1/6; grid-row:1;}
+.d4-split .img{grid-column:7/13; grid-row:1;}
 .d4-split.flip .img{grid-column:1/8;}
 .d4-split.flip .txt{grid-column:8/13;}
 .d4-split h2,.d4-split h3{font-family:'Funnel Display',sans-serif; font-weight:500; font-size:44px; line-height:1.04;
   letter-spacing:-.02em; color:var(--brown);}
 .d4-split .txt > * + *{margin-top:18px;}
 .d4-split .txt p{font-size:18px; line-height:1.6; color:var(--brown);}
-.d4-media{background:var(--tint); aspect-ratio:5/4; overflow:hidden;}
+.d4-media{background:transparent; aspect-ratio:5/4; overflow:hidden;}
 .d4-media .ease-in{width:100%; height:100%;}
 .d4-media img{width:100%; height:100%; object-fit:cover;}
 .d4-media.phone{padding:7%;}
@@ -195,7 +197,7 @@
   .d4-lead{font-size:18px;}
   .d4-cards,.d4-cards--2{grid-template-columns:1fr; gap:40px;}
   .d4-split{grid-template-columns:repeat(4,1fr);}
-  .d4-split .txt,.d4-split .img,.d4-split.flip .txt,.d4-split.flip .img{grid-column:1/5;}
+  .d4-split .txt,.d4-split .img,.d4-split.flip .txt,.d4-split.flip .img{grid-column:1/5; grid-row:auto;}
   .d4-split .img{margin-top:24px; order:2;}
   .d4-split .txt{order:1;}
   .d4-split h2,.d4-split h3{font-size:32px;}
