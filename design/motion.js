@@ -50,6 +50,7 @@
   function initReveal() {
     var ioFired = false;
     var targets = document.querySelectorAll('[data-reveal],[data-mask]');
+    if (!targets.length) return;   // D4 pages reveal via CSS scroll-timeline, not JS — skip the no-op observer/timer
 
     // auto-stagger: direct [data-reveal] siblings that share a parent and
     // have no explicit transition-delay rise in a gentle cascade.

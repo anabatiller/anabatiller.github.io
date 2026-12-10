@@ -71,10 +71,8 @@
 /* section head */
 .d4-eyebrow{font-family:'Funnel Sans',sans-serif; font-weight:500; font-size:15px; line-height:1;
   text-transform:uppercase; letter-spacing:.08em; color:var(--orange-text); margin-bottom:14px;}
-.d4-head h2{font-family:'Funnel Display',sans-serif; font-weight:500; font-size:64px; line-height:.98;
-  letter-spacing:-.025em; color:var(--brown); max-width:none;}
+.d4-head h2{font-size:64px; line-height:.98; letter-spacing:-.025em; color:var(--brown); max-width:14ch;}
 .d4-head{margin-bottom:48px; max-width:72ch;}
-.d4-head h2{max-width:14ch;}
 .d4-lead{font-size:22px; line-height:1.5; color:var(--brown); max-width:none;}
 .d4-sec .d4-lead{grid-column:1/9;}
 .d4-sec .d4-head{grid-column:1/10;}
@@ -93,15 +91,13 @@
 
 /* split: text + media */
 .d4-split{display:grid; grid-template-columns:repeat(12,1fr); column-gap:var(--gutter); align-items:start;}
-.d4-split + .d4-split{margin-top:140px;}
 /* pin both halves to row 1 so a flipped split (image column before text column
    in source order) can't get bumped onto a second row by sparse auto-placement */
 .d4-split .txt{grid-column:1/6; grid-row:1;}
 .d4-split .img{grid-column:7/13; grid-row:1;}
 .d4-split.flip .img{grid-column:1/8;}
 .d4-split.flip .txt{grid-column:8/13;}
-.d4-split h2,.d4-split h3{font-family:'Funnel Display',sans-serif; font-weight:500; font-size:44px; line-height:1.04;
-  letter-spacing:-.02em; color:var(--brown);}
+.d4-split h2,.d4-split h3{font-size:44px; line-height:1.04; letter-spacing:-.02em; color:var(--brown);}
 .d4-split .txt > * + *{margin-top:18px;}
 .d4-split .txt p{font-size:18px; line-height:1.6; color:var(--brown);}
 .d4-media{background:transparent; aspect-ratio:5/4; overflow:hidden;}
@@ -136,8 +132,7 @@
 .d4-statcard p{margin-top:14px; font-size:17px; line-height:1.55; color:var(--brown);}
 .d4-callout{background:var(--tint); padding:clamp(28px,3.5vw,56px); display:grid;
   grid-template-columns:1.2fr .8fr; gap:clamp(24px,4vw,56px); align-items:start;}
-.d4-callout h2{font-family:'Funnel Display',sans-serif; font-weight:500; font-size:28px; line-height:1.1;
-  letter-spacing:-.01em; color:var(--brown);}
+.d4-callout h2{font-size:28px; line-height:1.1; letter-spacing:-.01em; color:var(--brown);}
 .d4-callout p{margin-top:16px; font-size:17px; line-height:1.6; color:var(--brown);}
 .d4-callout .line{font-family:'Funnel Display',sans-serif; font-weight:500; font-size:28px; line-height:1.1;
   letter-spacing:-.01em; color:var(--brown);}
