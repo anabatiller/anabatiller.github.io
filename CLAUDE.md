@@ -3,7 +3,9 @@
 > **D4 note (branch `redesign/d4-utilitarian`):** the homepage and all three
 > case pages have been rebuilt in "Direction 4 — Utilitarian", which **overrides
 > the design rules below for those four pages**. D4 uses self-hosted Funnel
-> Display / Funnel Sans (`assets/fonts/`), the cream / brown / orange palette,
+> Display / Funnel Sans (`assets/fonts/`), the powder-blue / deep-green /
+> tomato-red palette (`--cream` is now blue `#CCE2F7`, `--brown` deep-green ink
+> `#16351F`, `--orange` red `#DD4346`; tokens keep their old names),
 > tokens in `design/tokens/d4.css` + `design/d4-case.css`, and
 > `ABMotion.initMotion({motionLevel:'utilitarian'})`. Fraunces/Palmios/DM Sans/
 > Mono, coral, blur dots and the marquee are not used on these pages. The old
