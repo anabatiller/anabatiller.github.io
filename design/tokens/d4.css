@@ -156,7 +156,8 @@ p{margin:0;}
 .d4-foot{background:var(--cream); color:var(--brown); border-top:1px solid var(--brown);
   padding-block:clamp(56px,7vw,100px) 44px; overflow:hidden;}
 /* full-bleed red headline that scrolls horizontally (two identical halves → seamless loop) */
-.d4-foot-marquee{overflow:hidden; width:100%;}
+/* padding gives descenders (y) and tall pixel glyphs room inside the clip; the negative margin keeps the layout unchanged */
+.d4-foot-marquee{overflow:hidden; width:100%; padding-block:48px; margin-block:-48px;}
 .d4-foot-track{display:inline-flex; white-space:nowrap; will-change:transform;}
 .d4-foot-track .grp{font-family:'Funnel Display',sans-serif; font-weight:500;
   font-size:clamp(56px,9vw,112px); line-height:1; letter-spacing:-.02em;
