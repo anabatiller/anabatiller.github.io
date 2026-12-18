@@ -1,0 +1,8 @@
+Tiltortion Regular
+Copyright fonditofu 2020
+Made with FontStruct (FontStruct is a trademark of FontStruct.com)
+Source: https://fontstruct.com/fontstructions/show/1755535/tiltortion
+License: FontStruct Non-Commercial License (as embedded in the font's name table)
+
+Converted from the original .otf to WOFF2 without changing any glyphs.
+Credited in the footer of every page that uses it.

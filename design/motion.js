@@ -23,6 +23,8 @@
     // per-page accent override (the live handle the design system exposes)
     if (p.accent) root.style.setProperty('--accent', p.accent);
 
+    initPixelType();                // hover-to-Tiltortion letters (not motion: runs for everyone)
+
     if (!root.classList.contains('js-anim')) return;
     if (started) return;            // guard double-init across components
     started = true;
@@ -91,6 +93,72 @@
         targets.forEach(function (el) { el.classList.add('in'); });
       }
     }, 1400);
+  }
+
+  /* ---- D4 pixel type: hover a letter → it flips to Tiltortion ----
+     Targets [data-px] (hero line, section h2s, footer marquee). Each
+     letter becomes a span whose width is locked to its resting glyph,
+     so a flip never reflows the line. Letters authored inside a .px
+     wrapper rest in Tiltortion and flip to Funnel instead. A flipped
+     letter flips back after HOLD ms. The visible letters are hidden
+     from screen readers; a .vh copy keeps the real text. */
+  var pxDone = false;
+  function initPixelType() {
+    if (pxDone) return;
+    var hosts = document.querySelectorAll('[data-px]');
+    if (!hosts.length) return;
+    pxDone = true;
+    var HOLD = 1400;
+    // warm the face so the first hover doesn't flash the fallback
+    if (document.fonts && document.fonts.load) { document.fonts.load('1em Tiltortion'); document.fonts.load('1em "Tiltortion Caps"'); }
+
+    hosts.forEach(function (host) {
+      var caps = getComputedStyle(host).textTransform === 'uppercase';
+      var label = host.textContent.replace(/\s+/g, ' ').trim();
+      split(host, caps);
+      if (!host.closest('[aria-hidden="true"]')) {
+        var vh = document.createElement('span');
+        vh.className = 'vh';
+        vh.textContent = label;
+        host.insertBefore(vh, host.firstChild);
+      }
+    });
+
+    function split(node, caps, rest) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.nodeValue.split('').forEach(function (ch) {
+            if (/\s/.test(ch)) { frag.appendChild(document.createTextNode(ch)); return; }
+            var l = document.createElement('span');
+            l.className = 'pxl' + (rest ? ' is-px' : '') + (caps || ch !== ch.toLowerCase() ? ' is-cap' : '');
+            l.setAttribute('aria-hidden', 'true');
+            l.textContent = ch;
+            frag.appendChild(l);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && n.className !== 'vh') {
+          split(n, caps, rest || n.classList.contains('px'));
+        }
+      });
+    }
+
+    function lock() {
+      document.querySelectorAll('.pxl').forEach(function (l) {
+        l.style.width = '';
+        var fs = parseFloat(getComputedStyle(l).fontSize) || 1;
+        l.style.width = (l.getBoundingClientRect().width / fs).toFixed(4) + 'em';
+      });
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lock); else lock();
+
+    document.addEventListener('pointerover', function (e) {
+      var l = e.target && e.target.closest && e.target.closest('.pxl');
+      if (!l) return;
+      l.classList.add('flip');
+      clearTimeout(l._pxT);
+      l._pxT = setTimeout(function () { l.classList.remove('flip'); }, HOLD);
+    });
   }
 
   /* ---- D4 play-on-view (touch devices without hover) ----------

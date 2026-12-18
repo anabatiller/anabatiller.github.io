@@ -11,6 +11,13 @@
 > Mono, coral, blur dots and the marquee are not used on these pages. The old
 > system (`assets/site.css`, `assets/case.css`, the `design/*.dc.html`
 > prototypes) is unchanged and still documents the pre-D4 look.
+> **Pixel type:** Tiltortion (`assets/fonts/Tiltortion.woff2`, FontStruct
+> Non-Commercial License, credited in every footer; Ana approved the license)
+> is used per letter. Add `data-px` to an element and `design/motion.js`
+> (`initPixelType`) splits it so each letter flips to Tiltortion on hover;
+> wrap letters in `<span class="px">` to make them rest in Tiltortion (the
+> hero line follows Ana's mockup this way). Sizing comes from `size-adjust` in
+> the `@font-face` rules in `d4.css`. Don't change those values by eye.
 
 Guidance for Claude sessions maintaining this site. Every rule here was earned
 in the session that built and launched it — the "why" tells you what breaks if
