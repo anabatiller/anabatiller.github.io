@@ -279,7 +279,7 @@ a.d4-fact:focus-visible .d4-arrow--down{transform:translateY(4px);}
    isn't overridden by these more specific selectors.
    DEFAULT (no process photo): one image per case, alternating sides. */
 @media (min-width:821px){
-  .d4-work-list .d4-case:nth-of-type(1) .d4-case-main{grid-column:2/10;}
+  .d4-work-list .d4-case:nth-of-type(1) .d4-case-main{grid-column:2/8;} /* square thumb: 6 cols keeps it from towering */
   .d4-work-list .d4-case:nth-of-type(2) .d4-case-main{grid-column:4/12;}
   .d4-work-list .d4-case:nth-of-type(3) .d4-case-main{grid-column:3/11;}
 
